@@ -21,10 +21,12 @@ class Db implements Database {
     return (await this.execute(sql, args))[0];
   }
 
-  /** Delegate an atomic batch of bound statements to Nitro SQLite. */
+  /** Run each statement once in one transaction. Use an empty binding list for unbound SQL. */
   async batch(cmds: Array<[sql: string, args: primitive[]]>): Promise<void> {
     await this.db.executeBatchAsync(
-      cmds.map(([query, params]) => ({ query, params }))
+      cmds.map(([query, params]) =>
+        params.length === 0 ? { query } : { query, params }
+      )
     );
   }
 

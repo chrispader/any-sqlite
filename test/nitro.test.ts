@@ -41,13 +41,15 @@ test("returns empty rows for writes and undefined from get", async () => {
   await expect(db.get("SELECT empty")).resolves.toBeUndefined();
 });
 
-test("converts batch tuples to Nitro SQLite commands", async () => {
+test("sends unbound and bound statements in the same Nitro SQLite batch", async () => {
   const db = open("app.db");
   await db.batch([
+    ["DELETE FROM foo", []],
     ["INSERT INTO foo VALUES (?)", [1]],
     ["INSERT INTO foo VALUES (?)", [2]],
   ]);
   expect(native.executeBatchAsync).toHaveBeenCalledWith([
+    { query: "DELETE FROM foo" },
     { query: "INSERT INTO foo VALUES (?)", params: [1] },
     { query: "INSERT INTO foo VALUES (?)", params: [2] },
   ]);
