@@ -18,14 +18,15 @@ async main() {
 
 ## Choosing a React Native driver
 
-The default React Native entry uses `react-native-quick-sqlite`:
+The default React Native entry uses `react-native-nitro-sqlite`:
 
 ```ts
 import { open, Database } from 'any-sqlite';
 ```
 
-Install and configure `react-native-quick-sqlite` in your native app. To select
-Expo instead, install `expo-sqlite` and import its entry explicitly:
+Install `react-native-nitro-sqlite` and its `react-native-nitro-modules` peer
+dependency in your native app. Nitro SQLite needs React Native 0.75 or later. To
+select Expo instead, install `expo-sqlite` and import its entry explicitly:
 
 ```ts
 import { open, Database } from 'any-sqlite/lib/expo-sqlite';
@@ -36,7 +37,9 @@ await db.batch([['INSERT INTO items VALUES (?)', [1]]]);
 await db.close();
 ```
 
-The explicit Quick SQLite entry is `any-sqlite/lib/react-native-quick-sqlite`.
+The explicit Nitro SQLite entry is `any-sqlite/lib/react-native-nitro-sqlite`.
+Apps that still use the deprecated `react-native-quick-sqlite` can import
+`any-sqlite/lib/react-native-quick-sqlite`.
 Use one entry consistently in your app. Metro can then bundle only the selected
 native driver; no `package.json` driver configuration, postinstall scripts, or
 changes to installed files are needed. Node's default entry remains unchanged.
