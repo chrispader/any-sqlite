@@ -67,3 +67,22 @@ Expo connection to the same name while the adapter owns it, or issue transaction
 control statements through `execute()`/`batch()`; the adapter owns transaction
 boundaries. A failed BEGIN or rollback disables further queries. Failed cleanup
 keeps the name reserved because the native connection or file state is uncertain.
+
+## Upgrade an app with an existing Quick SQLite database
+
+Both adapters pass only the filename to the native driver. If Nitro SQLite
+looks in a different directory, it can open a new, empty database with the same
+name. Saved records can then appear to be missing.
+
+Before switching drivers, test an in-place upgrade on each platform you ship.
+
+1. In the released app that uses Quick SQLite, save a row with a value you can recognize.
+2. Install the updated app over that installation, keeping its app data.
+3. In the updated app, use `import { open } from 'any-sqlite'` to open the
+   same filename. Query the row and confirm it contains the value you saved.
+
+If the drivers use different directories, migrate the existing database to the
+path Nitro SQLite opens and repeat the check. Until you can ship that migration,
+keep the Quick SQLite driver installed and import `open` from
+`any-sqlite/lib/react-native-quick-sqlite`.
+See the [Nitro SQLite guide to checking existing database files](https://sqlite.margelo.com/docs/guides/migrate-from-quick-sqlite#check-existing-database-files).
